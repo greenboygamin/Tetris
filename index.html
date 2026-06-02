@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tetris</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game">
+    <aside class="panel left">
+      <div class="box">
+        <h2>Hold</h2>
+        <canvas id="hold" width="120" height="120"></canvas>
+      </div>
+      <div class="box stats">
+        <div class="stat"><span>Score</span><b id="score">0</b></div>
+        <div class="stat"><span>Lines</span><b id="lines">0</b></div>
+        <div class="stat"><span>Level</span><b id="level">1</b></div>
+      </div>
+      <div class="box speed">
+        <h2>Start speed</h2>
+        <input id="start-level" type="range" min="1" max="15" value="1" />
+        <div class="speed-row">
+          <span>Level</span>
+          <b id="start-level-value">1</b>
+        </div>
+        <p class="hint">Applies on next start (Enter)</p>
+      </div>
+    </aside>
+
+    <main class="board-wrap">
+      <canvas id="board" width="300" height="600"></canvas>
+      <div id="overlay" class="overlay">
+        <div class="overlay-inner">
+          <h1 id="overlay-title">TETRIS</h1>
+          <p id="overlay-text">Press Enter to start</p>
+        </div>
+      </div>
+    </main>
+
+    <aside class="panel right">
+      <div class="box">
+        <h2>Next</h2>
+        <canvas id="next" width="120" height="320"></canvas>
+      </div>
+      <div class="box controls">
+        <h2>Controls</h2>
+        <ul>
+          <li><kbd>&larr;</kbd> <kbd>&rarr;</kbd> Move</li>
+          <li><kbd>&darr;</kbd> Soft drop</li>
+          <li><kbd>Space</kbd> Hard drop</li>
+          <li><kbd>&uarr;</kbd> / <kbd>X</kbd> Rotate CW</li>
+          <li><kbd>Z</kbd> Rotate CCW</li>
+          <li><kbd>C</kbd> Hold</li>
+          <li><kbd>P</kbd> Pause</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
